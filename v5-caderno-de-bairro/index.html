@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../favicon.ico" type="image/x-icon" />
-  <title>Espaço Camila | Caderno de Bairro</title>
-  <meta name="description" content="Salão acolhedor no Jardim Primavera. Tabela de serviços, horários da semana, endereço completo e link direto para o WhatsApp." />
+  <title>Espaço Márcia | Caderno de Bairro</title>
+  <meta name="description" content="Salão acolhedor em Areado, MG. Tabela de serviços, horários da semana, endereço completo com mapa e link direto para o WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
 <body>
   <header class="site-header" id="site-header">
     <div class="sheet header-inner">
-      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Espaço Camila</a>
+      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Márcia</a>
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#tabela">Tabela</a>
         <a href="#pratica">Em prática</a>
@@ -27,7 +27,7 @@
     <!-- Opens directly into the neighborhood salon masthead & live info (no 100vh hero banner) -->
     <section class="masthead" aria-labelledby="page-title">
       <div class="masthead-top">
-        <h1 class="page-title" id="page-title" data-editable="Nome principal">Espaço Camila</h1>
+        <h1 class="page-title" id="page-title" data-editable="Nome principal">Espaço Márcia</h1>
         <div class="masthead-aside">
           <p id="masthead-subtitle" data-editable="Descrição curta"></p>
           <a class="cta-terra" id="top-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-editable="Link do WhatsApp">
@@ -42,16 +42,22 @@
           <img src="../assets/images/v5_tools.jpg" alt="Mesa de madeira clara com escova de madeira, pente, presilhas, tesoura e xícara de café fresco" width="1100" height="825" fetchpriority="high" />
         </figure>
         <div class="address-card" data-editable="Endereço completo">
-          <h2>Onde estamos</h2>
-          <p class="addr-street" id="addr-street"></p>
-          <p id="addr-neighborhood"></p>
-          <p id="addr-ref" data-editable="Ponto de referência"></p>
-          <p class="addr-phone" id="addr-phone" data-editable="Telefone"></p>
+          <div>
+            <h2>Onde estamos</h2>
+            <p class="addr-street" id="addr-street"></p>
+            <p id="addr-neighborhood"></p>
+            <p id="addr-ref" data-editable="Ponto de referência"></p>
+            <p class="addr-phone" id="addr-phone" data-editable="Telefone"></p>
+          </div>
           <div class="map-links">
             <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
             <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no Waze</a>
           </div>
         </div>
+      </div>
+
+      <div class="map-embed-wrap" data-editable="Mapa incorporado">
+        <iframe id="maps-embed" title="Mapa com a localização do Espaço Márcia em Areado, MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </section>
 

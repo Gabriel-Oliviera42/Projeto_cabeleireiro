@@ -409,12 +409,28 @@ button:focus-visible {
 .hours-row dd {
   margin: 0;
   color: var(--muted);
+  text-align: right;
 }
 
-.hours-row.is-today dt,
-.hours-row.is-today dd {
+.hours-row .day-tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-open dt,
+.hours-row.is-today.is-open dd {
   color: var(--accent);
   font-weight: 600;
+}
+
+.hours-row.is-today.is-closed dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-closed dd {
+  color: var(--muted);
+  opacity: 0.78;
 }
 
 .muted-note {

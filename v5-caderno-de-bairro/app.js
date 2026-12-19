@@ -11,12 +11,14 @@
   document.getElementById("top-whatsapp").href = wa;
   document.getElementById("mobile-whatsapp").href = wa;
 
+  const area = helpers.formatArea();
   document.getElementById("addr-street").textContent = data.brand.streetAddress;
-  document.getElementById("addr-neighborhood").textContent = `${data.brand.neighborhood}, ${data.brand.cityState}`;
+  document.getElementById("addr-neighborhood").textContent = data.brand.postalCode ? `${area}, CEP ${data.brand.postalCode}` : area;
   document.getElementById("addr-ref").textContent = data.brand.addressReference;
   document.getElementById("addr-phone").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
   document.getElementById("maps-link").href = helpers.googleMapsUrl(true);
   document.getElementById("waze-link").href = helpers.wazeUrl(true);
+  document.getElementById("maps-embed").src = helpers.googleMapsEmbedUrl(true);
 
   document.getElementById("booking-policy").textContent = data.contact.bookingPolicy;
 
@@ -48,14 +50,8 @@
     practiceList.appendChild(li);
   });
 
-  const status = helpers.getOpenStatus();
   const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const div = document.createElement("div");
-    div.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    div.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(div);
-  });
+  helpers.onClockChange((status) => helpers.renderHoursList(hoursList, status));
 
   const payList = document.getElementById("payments-list");
   data.payments.forEach((p) => {
@@ -67,7 +63,7 @@
   document.getElementById("walkin-note").textContent = data.contact.walkInNote;
   document.getElementById("story-short").textContent = data.story.paragraphs[0];
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.streetAddress}, ${data.brand.neighborhood}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${helpers.formatFullAddress()}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
   helpers.initDemoDock("v5-caderno-de-bairro", "light");

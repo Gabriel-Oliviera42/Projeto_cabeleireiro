@@ -4,7 +4,8 @@
   if (!data || !helpers) return;
 
   const wa = helpers.whatsappUrl();
-  document.title = `${data.brand.studioName} | ${data.brand.neighborhood}`;
+  const area = helpers.formatArea();
+  document.title = `${data.brand.studioName} | ${area}`;
   document.getElementById("brand-wordmark").textContent = data.brand.studioName;
   document.getElementById("hero-title").textContent = data.brand.tagline;
   document.getElementById("hero-subtitle").textContent = data.brand.subtitle;
@@ -51,24 +52,18 @@
     storyWrap.appendChild(p);
   });
   document.getElementById("story-quote").textContent = data.story.quote;
-  document.getElementById("story-signature").textContent = `${data.brand.ownerFullName}, ${data.brand.neighborhood}`;
+  document.getElementById("story-signature").textContent = `${data.brand.ownerFullName}, ${area}`;
 
-  const status = helpers.getOpenStatus();
   const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const wrap = document.createElement("div");
-    wrap.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    wrap.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(wrap);
-  });
+  helpers.onClockChange((status) => helpers.renderHoursList(hoursList, status));
 
   document.getElementById("walkin-note").textContent = data.contact.walkInNote;
-  document.getElementById("location-area").textContent = `${data.brand.neighborhood}, ${data.brand.cityState}`;
+  document.getElementById("location-area").textContent = area;
   document.getElementById("privacy-note").textContent = data.brand.privacyNote;
   document.getElementById("phone-line").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
   document.getElementById("payments-line").textContent = `Pagamentos aceitos: ${data.payments.join(", ")}.`;
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.cityState}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${data.brand.cityState}`;
   document.getElementById("footer-demo-note").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
   const header = document.getElementById("site-header");

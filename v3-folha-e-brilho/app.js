@@ -99,17 +99,12 @@
     faqList.appendChild(details);
   });
 
-  const status = helpers.getOpenStatus();
   const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const div = document.createElement("div");
-    div.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    div.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(div);
-  });
+  helpers.onClockChange((status) => helpers.renderHoursList(hoursList, status));
 
-  document.getElementById("location-line").textContent = `${data.brand.neighborhood}, ${data.brand.cityState}`;
-  document.getElementById("privacy-line").textContent = data.brand.privacyNote;
+  document.getElementById("location-line").textContent = helpers.formatFullAddress();
+  document.getElementById("privacy-line").textContent = data.brand.addressReference;
+  document.getElementById("maps-link").href = helpers.googleMapsUrl(true);
   document.getElementById("phone-line").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
 
   const payList = document.getElementById("pay-list");
@@ -119,7 +114,7 @@
     payList.appendChild(li);
   });
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.cityState}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${helpers.formatArea()}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
   const header = document.getElementById("site-header");

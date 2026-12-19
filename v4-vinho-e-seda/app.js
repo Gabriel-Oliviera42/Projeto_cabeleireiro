@@ -41,21 +41,16 @@
   document.getElementById("practice-heading").textContent = data.practiceServices.heading;
   document.getElementById("practice-note").textContent = data.practiceServices.note;
 
-  const status = helpers.getOpenStatus();
   const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const div = document.createElement("div");
-    div.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    div.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(div);
-  });
+  helpers.onClockChange((status) => helpers.renderHoursList(hoursList, status));
 
-  document.getElementById("location-area").textContent = `${data.brand.neighborhood}, ${data.brand.cityState}`;
+  const area = helpers.formatArea();
+  document.getElementById("location-area").textContent = area;
   document.getElementById("privacy-note").textContent = data.brand.privacyNote;
   document.getElementById("phone-line").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
   document.getElementById("payments-line").textContent = `Pagamentos: ${data.payments.join(", ")}.`;
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.cityState}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${area}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
   const header = document.getElementById("site-header");

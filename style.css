@@ -7,7 +7,7 @@
   --accent: #161616;
 
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-poster: "Syne", system-ui, sans-serif;
+  --font-poster: "Archivo", system-ui, sans-serif;
 
   /* Strict 3-size body scale */
   --text-heading: clamp(1.6rem, 2.5vw, 2.1rem);
@@ -246,8 +246,8 @@ p {
   font-family: var(--font-poster);
   font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 
 .poster-preview-dot {

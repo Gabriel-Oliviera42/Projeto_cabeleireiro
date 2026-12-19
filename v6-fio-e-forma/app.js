@@ -10,7 +10,7 @@
   headerPhone.textContent = data.contact.phoneDisplay;
   headerPhone.href = wa;
 
-  document.getElementById("poster-sub").textContent = `${data.brand.subtitle} ${data.brand.neighborhood}.`;
+  document.getElementById("poster-sub").textContent = data.brand.subtitle;
   document.getElementById("top-whatsapp").href = wa;
   document.getElementById("mobile-whatsapp").href = wa;
 
@@ -35,33 +35,32 @@
   document.getElementById("practice-heading").textContent = data.practiceServices.heading;
   document.getElementById("practice-note").textContent = data.practiceServices.note;
 
-  const status = helpers.getOpenStatus();
   const statusEl = document.getElementById("status-line");
-  statusEl.textContent = status.text;
-  if (status.isOpen) statusEl.classList.add("is-open");
-
   const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const div = document.createElement("div");
-    div.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    div.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(div);
+  helpers.onClockChange((status) => {
+    statusEl.textContent = status.text;
+    statusEl.classList.toggle("is-open", status.isOpen);
+    helpers.renderHoursList(hoursList, status);
   });
   document.getElementById("booking-note").textContent = `${data.contact.bookingPolicy} ${data.contact.walkInNote}`;
 
-  document.getElementById("local-area").textContent = `${data.brand.neighborhood}, ${data.brand.cityState}`;
-  document.getElementById("local-privacy").textContent = data.brand.privacyNote;
+  const area = helpers.formatArea();
+  document.getElementById("local-area").textContent = `${data.brand.streetAddress}, ${area}`;
+  document.getElementById("local-privacy").textContent = data.brand.addressReference;
   document.getElementById("local-phone").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
-  document.getElementById("local-maps").href = helpers.googleMapsUrl(false);
+  document.getElementById("local-maps").href = helpers.googleMapsUrl(true);
+  document.getElementById("local-waze").href = helpers.wazeUrl(true);
   document.getElementById("local-payments").textContent = data.payments.join(", ") + ".";
   const insta = document.getElementById("local-insta");
   insta.textContent = data.contact.instagramHandle;
   insta.href = data.contact.instagramUrl;
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.cityState}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${area}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
-  // Accessible keyboard-navigable tabs
+  // Accessible keyboard-navigable tabs + on-demand map iframe load
+  const mapFrame = document.getElementById("local-map-embed");
+  let mapLoaded = false;
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   function activateTab(nextTab, moveFocus) {
     tabs.forEach((tab) => {
@@ -71,6 +70,10 @@
       const panel = document.getElementById(tab.getAttribute("aria-controls"));
       if (panel) panel.hidden = !active;
     });
+    if (nextTab.id === "tab-local" && mapFrame && !mapLoaded) {
+      mapFrame.src = helpers.googleMapsEmbedUrl(true);
+      mapLoaded = true;
+    }
     if (moveFocus) nextTab.focus();
   }
 

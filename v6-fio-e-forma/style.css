@@ -9,7 +9,7 @@
   --line: rgba(16, 16, 16, 0.16);
   --line-strong: #101010;
 
-  --font-display: "Syne", system-ui, sans-serif;
+  --font-display: "Archivo", system-ui, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
 
   /* Strict 3-size body scale */
@@ -105,11 +105,11 @@ button:focus-visible {
 .poster-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7.6vw, 5.9rem);
+  font-size: clamp(2.75rem, 7.2vw, 5.6rem);
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  max-width: 14ch;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  max-width: 13ch;
   color: var(--ink);
 }
 
@@ -308,12 +308,28 @@ button:focus-visible {
 .hours-row dd {
   margin: 0;
   color: var(--muted);
+  text-align: right;
 }
 
-.hours-row.is-today dt,
-.hours-row.is-today dd {
+.hours-row .day-tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-open dt,
+.hours-row.is-today.is-open dd {
   color: var(--cherry);
   font-weight: 700;
+}
+
+.hours-row.is-today.is-closed dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-closed dd {
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 /* Local */
@@ -332,6 +348,12 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.local-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
 .inline-link {
   font-weight: 600;
   color: var(--ink);
@@ -341,6 +363,19 @@ button:focus-visible {
 
 .inline-link:hover {
   color: var(--cherry);
+}
+
+.tab-map-wrap {
+  margin-top: 28px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.tab-map-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 290px;
+  border: 0;
 }
 
 /* Minimal geometric strand strip */
@@ -383,7 +418,7 @@ button:focus-visible {
   }
 
   .wordmark {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 
   .header-phone {
@@ -413,6 +448,10 @@ button:focus-visible {
 
   .local-grid {
     grid-template-columns: 1fr;
+  }
+
+  .tab-map-wrap iframe {
+    height: 230px;
   }
 
   .mobile-bar {

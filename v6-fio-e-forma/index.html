@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../favicon.ico" type="image/x-icon" />
-  <title>Espaço Camila | Fio e Forma</title>
-  <meta name="description" content="Serviços, horários e contato rápido no WhatsApp. Escova, chapinha e hidratação no Jardim Primavera." />
+  <title>Espaço Márcia | Fio e Forma</title>
+  <meta name="description" content="Serviços, horários, localização e contato rápido no WhatsApp. Escova, chapinha e hidratação em Areado, MG." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="frame header-inner">
-      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Espaço Camila</a>
+      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Espaço Márcia</a>
       <a class="header-phone" id="header-phone" href="#" target="_blank" rel="noopener noreferrer" data-editable="Telefone"></a>
     </div>
   </header>
@@ -57,11 +57,14 @@
       <div class="tabpanel" role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
         <div class="local-grid">
           <div>
-            <h2>Bairro e atendimento</h2>
-            <p class="ink-strong" id="local-area" data-editable="Bairro e cidade"></p>
-            <p id="local-privacy" data-editable="Aviso de endereço"></p>
+            <h2>Endereço e atendimento</h2>
+            <p class="ink-strong" id="local-area" data-editable="Endereço"></p>
+            <p id="local-privacy" data-editable="Complemento"></p>
             <p class="ink-strong" id="local-phone" data-editable="Telefone"></p>
-            <p><a class="inline-link" id="local-maps" href="#" target="_blank" rel="noopener noreferrer">Ver bairro no Google Maps</a></p>
+            <p class="local-links">
+              <a class="inline-link" id="local-maps" href="#" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+              <a class="inline-link" id="local-waze" href="#" target="_blank" rel="noopener noreferrer">Abrir no Waze</a>
+            </p>
           </div>
           <div>
             <h2>Pagamentos</h2>
@@ -69,6 +72,9 @@
             <h2>Instagram</h2>
             <p><a class="inline-link" id="local-insta" href="#" target="_blank" rel="noopener noreferrer" data-editable="Instagram"></a></p>
           </div>
+        </div>
+        <div class="tab-map-wrap" data-editable="Mapa incorporado">
+          <iframe id="local-map-embed" title="Mapa com a localização do Espaço Márcia em Areado, MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>

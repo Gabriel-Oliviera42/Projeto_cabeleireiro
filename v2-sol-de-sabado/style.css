@@ -424,18 +424,47 @@ button:focus-visible {
 .hours-row dd {
   margin: 0;
   color: var(--ink-muted);
+  text-align: right;
 }
 
-.hours-row.is-today dt,
-.hours-row.is-today dd {
-  color: var(--coral);
+.hours-row .day-tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-open dt,
+.hours-row.is-today.is-open dd {
+  color: #165b33;
   font-weight: 700;
 }
 
+.hours-row.is-today.is-closed dt {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-closed dd {
+  color: var(--ink-muted);
+  opacity: 0.72;
+}
+
 .contact-panel p {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   max-width: 48ch;
   color: var(--ink-muted);
+}
+
+.map-inline-link {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease);
+}
+
+.map-inline-link:hover {
+  color: var(--coral);
 }
 
 .phone-strong {
@@ -493,12 +522,24 @@ button:focus-visible {
     padding-bottom: 68px;
   }
 
+  .container {
+    width: min(100% - 32px, var(--container));
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
   .site-nav {
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .site-nav a {
+    font-size: 0.8125rem;
   }
 
   .wordmark {
-    font-size: 1.55rem;
+    font-size: 1.3rem;
   }
 
   .mobile-bar {

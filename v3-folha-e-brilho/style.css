@@ -475,12 +475,45 @@ input:focus-visible + .check-box {
 .hours-row dd {
   margin: 0;
   color: var(--muted);
+  text-align: right;
 }
 
-.hours-row.is-today dt,
-.hours-row.is-today dd {
-  color: var(--accent);
+.hours-row .day-tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-open dt,
+.hours-row.is-today.is-open dd {
+  color: var(--ink);
   font-weight: 600;
+}
+
+.hours-row.is-today.is-open .day-tag {
+  color: var(--accent);
+}
+
+.hours-row.is-today.is-closed dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hours-row.is-today.is-closed dd {
+  color: var(--muted);
+  opacity: 0.74;
+}
+
+.map-inline-link {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 160ms var(--ease);
+}
+
+.map-inline-link:hover {
+  color: var(--accent);
 }
 
 .strong-line {

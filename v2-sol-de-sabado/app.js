@@ -10,10 +10,14 @@
   document.getElementById("visit-whatsapp").href = wa;
   document.getElementById("mobile-whatsapp").href = wa;
 
-  const status = helpers.getOpenStatus();
+  const area = helpers.formatArea();
   const statusEl = document.getElementById("live-status");
-  statusEl.textContent = `${status.text}, no ${data.brand.neighborhood}.`;
-  if (status.isOpen) statusEl.classList.add("is-open");
+  const hoursList = document.getElementById("hours-list");
+  helpers.onClockChange((status) => {
+    statusEl.textContent = `${status.text}, em ${area}.`;
+    statusEl.classList.toggle("is-open", status.isOpen);
+    helpers.renderHoursList(hoursList, status);
+  });
 
   document.getElementById("insta-handle").textContent = data.contact.instagramHandle;
   document.getElementById("insta-link").href = data.contact.instagramUrl;
@@ -38,20 +42,13 @@
   document.getElementById("practice-heading").textContent = data.practiceServices.heading;
   document.getElementById("practice-note").textContent = data.practiceServices.note;
 
-  const hoursList = document.getElementById("hours-list");
-  data.hours.forEach((row) => {
-    const div = document.createElement("div");
-    div.className = `hours-row${row.dayIndex === status.todayIndex ? " is-today" : ""}`;
-    div.innerHTML = `<dt>${row.day}</dt><dd>${row.label}</dd>`;
-    hoursList.appendChild(div);
-  });
-
-  document.getElementById("location-text").textContent = `Atendimento no ${data.brand.neighborhood}, ${data.brand.cityState}. ${data.contact.walkInNote}`;
-  document.getElementById("privacy-note").textContent = data.brand.privacyNote;
+  document.getElementById("location-address").textContent = helpers.formatFullAddress();
+  document.getElementById("location-text").textContent = `${data.brand.addressReference} ${data.contact.walkInNote}`;
+  document.getElementById("maps-link").href = helpers.googleMapsUrl(true);
   document.getElementById("phone-display").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
   document.getElementById("payments-text").textContent = `Aceitamos: ${data.payments.join(", ")}.`;
 
-  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.neighborhood}`;
+  document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${area}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
   const header = document.getElementById("site-header");
