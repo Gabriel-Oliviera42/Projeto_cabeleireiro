@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+  <title>Espaço Camila | Fio e Forma</title>
+  <meta name="description" content="Serviços, horários e contato rápido no WhatsApp. Escova, chapinha e hidratação no Jardim Primavera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Espaço Camila</a>
+      <a class="header-phone" id="header-phone" href="#" target="_blank" rel="noopener noreferrer" data-editable="Telefone"></a>
+    </div>
+  </header>
+
+  <main id="topo" class="frame">
+    <!-- Pure typographic poster opening, ideal when she has few or no photos yet -->
+    <section class="poster-top" aria-labelledby="poster-title">
+      <h1 class="poster-title" id="poster-title" data-editable="Frase principal">Cabelo leve, sem pressa</h1>
+      <div class="poster-bar">
+        <p class="poster-sub" id="poster-sub" data-editable="Descrição curta"></p>
+        <a class="cta-cherry" id="top-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-editable="Link do WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Agendar no WhatsApp</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="tabs-stage" aria-label="Informações do espaço">
+      <div class="tablist" role="tablist" aria-label="Seções">
+        <button class="tab" role="tab" id="tab-servicos" aria-selected="true" aria-controls="panel-servicos" tabindex="0">Serviços</button>
+        <button class="tab" role="tab" id="tab-horarios" aria-selected="false" aria-controls="panel-horarios" tabindex="-1">Horários</button>
+        <button class="tab" role="tab" id="tab-local" aria-selected="false" aria-controls="panel-local" tabindex="-1">Local e contato</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-servicos" aria-labelledby="tab-servicos">
+        <ul class="clean-list" id="services-list" data-editable="Lista de serviços e preços"></ul>
+        <p class="footnote" id="price-footnote"></p>
+        <div class="practice-line" data-editable="Serviços em prática">
+          <h2 id="practice-heading"></h2>
+          <p id="practice-note"></p>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-horarios" aria-labelledby="tab-horarios" hidden>
+        <p class="status-line" id="status-line" aria-live="polite"></p>
+        <dl class="hours-list" id="hours-list" data-editable="Horários da semana"></dl>
+        <p class="footnote" id="booking-note"></p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-local" aria-labelledby="tab-local" hidden>
+        <div class="local-grid">
+          <div>
+            <h2>Bairro e atendimento</h2>
+            <p class="ink-strong" id="local-area" data-editable="Bairro e cidade"></p>
+            <p id="local-privacy" data-editable="Aviso de endereço"></p>
+            <p class="ink-strong" id="local-phone" data-editable="Telefone"></p>
+            <p><a class="inline-link" id="local-maps" href="#" target="_blank" rel="noopener noreferrer">Ver bairro no Google Maps</a></p>
+          </div>
+          <div>
+            <h2>Pagamentos</h2>
+            <p id="local-payments" data-editable="Pagamentos"></p>
+            <h2>Instagram</h2>
+            <p><a class="inline-link" id="local-insta" href="#" target="_blank" rel="noopener noreferrer" data-editable="Instagram"></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="graphic-strip" aria-hidden="true">
+      <svg viewBox="0 0 1120 110" width="1120" height="110" fill="none" preserveAspectRatio="none">
+        <path d="M0 55 C 180 5, 360 105, 560 55 C 760 5, 940 105, 1120 55" stroke="#101010" stroke-width="2" />
+        <path d="M0 72 C 180 22, 360 122, 560 72 C 760 22, 940 122, 1120 72" stroke="#C4162C" stroke-width="2" />
+        <path d="M0 38 C 180 -12, 360 88, 560 38 C 760 -12, 940 88, 1120 38" stroke="#101010" stroke-width="1" stroke-opacity="0.35" />
+      </svg>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span id="footer-brand"></span>
+      <span id="footer-demo"></span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Contato rápido">
+    <a class="mobile-cta" id="mobile-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Agendar no WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/helpers.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

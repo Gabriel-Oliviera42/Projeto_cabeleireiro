@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
+  <title>Protótipos de site | Espaço Camila</title>
+  <meta name="description" content="Compare 6 propostas visuais e funcionais diferentes para um site de cabeleireira de bairro, todas alimentadas por um único arquivo de dados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand">Vitrine de protótipos</a>
+      <nav class="site-nav" aria-label="Atalhos">
+        <a href="#versoes">Versões</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#como-usar">Como personalizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="container intro-grid">
+        <div>
+          <h1 id="page-title">Seis caminhos diferentes para o mesmo salão</h1>
+          <p class="intro-copy">Todas as versões usam os mesmos dados ilustrativos (nome fictício, telefone de exemplo, horários e fotos de demonstração) e mudam direção visual, tipografia, estrutura e escolhas práticas como mostrar preços, revelar endereço completo ou montar a mensagem do WhatsApp.</p>
+        </div>
+        <div class="intro-note">
+          <h2>Dica antes de apresentar</h2>
+          <p>Explore as seis opções aqui com calma. Na hora de mostrar para ela, vale escolher as 3 ou 4 mais diferentes entre si para facilitar a decisão. Dentro de cada página, no desktop, o botão Campos editáveis destaca o que será trocado pelos dados reais dela.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="versoes" aria-labelledby="versions-heading">
+      <div class="container">
+        <h2 id="versions-heading">Escolha uma versão para abrir</h2>
+        <div class="versions-grid" id="versions-grid"></div>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="comparativo" aria-labelledby="compare-heading">
+      <div class="container">
+        <h2 id="compare-heading">O que muda de uma para outra</h2>
+        <p class="section-copy">O núcleo é igual nas seis: mobile-first, carregamento rápido, foco em cuidados femininos e botão de WhatsApp sempre acessível.</p>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Versão</th>
+                <th scope="col">Preços</th>
+                <th scope="col">Endereço</th>
+                <th scope="col">Destaque funcional</th>
+                <th scope="col">Fotos necessárias</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="./v1-luz-da-manha/index.html">1. Luz da Manhã</a></td>
+                <td>A partir de (visíveis)</td>
+                <td>Só o bairro (privacidade)</td>
+                <td>História curta e lista tipo menu</td>
+                <td>3 fotos (espaço, ela, detalhe)</td>
+              </tr>
+              <tr>
+                <td><a href="./v2-sol-de-sabado/index.html">2. Sol de Sábado</a></td>
+                <td>A partir de (visíveis)</td>
+                <td>Só o bairro (privacidade)</td>
+                <td>Galeria estilo álbum e status aberto/fechado</td>
+                <td>4 fotos (capa e 3 resultados)</td>
+              </tr>
+              <tr>
+                <td><a href="./v3-folha-e-brilho/index.html">3. Folha e Brilho</a></td>
+                <td>A partir de (visíveis)</td>
+                <td>Só o bairro (privacidade)</td>
+                <td>Seletor que monta a mensagem do WhatsApp + FAQ</td>
+                <td>3 fotos (espaço, cuidado, produtos)</td>
+              </tr>
+              <tr>
+                <td><a href="./v4-vinho-e-seda/index.html">4. Vinho e Seda</a></td>
+                <td>Consultar no WhatsApp</td>
+                <td>Só o bairro (privacidade)</td>
+                <td>Destaque para eventos e link por serviço</td>
+                <td>3 fotos em tom mais escuro</td>
+              </tr>
+              <tr>
+                <td><a href="./v5-caderno-de-bairro/index.html">5. Caderno de Bairro</a></td>
+                <td>Tabela completa</td>
+                <td>Rua, número, Maps e Waze</td>
+                <td>Ficha direta e bloco forte de serviços em prática</td>
+                <td>1 foto já resolve</td>
+              </tr>
+              <tr>
+                <td><a href="./v6-fio-e-forma/index.html">6. Fio e Forma</a></td>
+                <td>A partir de (visíveis)</td>
+                <td>Só o bairro + Maps</td>
+                <td>Estilo link na bio com abas (sem galeria)</td>
+                <td>Nenhuma foto obrigatória</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-usar" aria-labelledby="guide-heading">
+      <div class="container guide-grid">
+        <div>
+          <h2 id="guide-heading">Como trocar pelos dados reais</h2>
+          <p>Quando ela escolher a versão favorita, você não precisa editar o HTML de seis lugares diferentes. Tudo está concentrado no arquivo <code>shared/data.js</code>.</p>
+        </div>
+        <ol class="steps-list">
+          <li>Abra <code>shared/data.js</code> e substitua nome do espaço, número do WhatsApp (com 55 e DDD), horários, bairro/endereço, Instagram e serviços.</li>
+          <li>Troque as fotos ilustrativas dentro de <code>assets/images/</code> por fotos reais dela, do cantinho e dos resultados (mantendo os mesmos nomes de arquivo).</li>
+          <li>Altere <code>isDemo: false</code> em <code>shared/data.js</code> para esconder a barra flutuante de demonstração e o aviso de modelo ilustrativo.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Projeto de apresentação com dados e fotos ilustrativos.</span>
+      <span>HTML, CSS e JavaScript puros, pronto para GitHub Pages.</span>
+    </div>
+  </footer>
+
+  <script src="./shared/data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

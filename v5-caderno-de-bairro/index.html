@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+  <title>Espaço Camila | Caderno de Bairro</title>
+  <meta name="description" content="Salão acolhedor no Jardim Primavera. Tabela de serviços, horários da semana, endereço completo e link direto para o WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="sheet header-inner">
+      <a href="#topo" class="wordmark" id="brand-wordmark" data-editable="Nome do espaço">Espaço Camila</a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#tabela">Tabela</a>
+        <a href="#pratica">Em prática</a>
+        <a href="#horarios">Horários</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo" class="sheet">
+    <!-- Opens directly into the neighborhood salon masthead & live info (no 100vh hero banner) -->
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="masthead-top">
+        <h1 class="page-title" id="page-title" data-editable="Nome principal">Espaço Camila</h1>
+        <div class="masthead-aside">
+          <p id="masthead-subtitle" data-editable="Descrição curta"></p>
+          <a class="cta-terra" id="top-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-editable="Link do WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Agendar no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="front-grid">
+        <figure class="front-photo" data-editable="Foto do espaço">
+          <img src="../assets/images/v5_tools.jpg" alt="Mesa de madeira clara com escova de madeira, pente, presilhas, tesoura e xícara de café fresco" width="1100" height="825" fetchpriority="high" />
+        </figure>
+        <div class="address-card" data-editable="Endereço completo">
+          <h2>Onde estamos</h2>
+          <p class="addr-street" id="addr-street"></p>
+          <p id="addr-neighborhood"></p>
+          <p id="addr-ref" data-editable="Ponto de referência"></p>
+          <p class="addr-phone" id="addr-phone" data-editable="Telefone"></p>
+          <div class="map-links">
+            <a id="maps-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+            <a id="waze-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no Waze</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-section" id="tabela" aria-labelledby="table-heading">
+      <div class="ledger-head">
+        <h2 id="table-heading">Tabela de serviços</h2>
+        <p id="booking-policy" data-editable="Política de atendimento"></p>
+      </div>
+      <div class="table-wrap" data-editable="Serviços e preços">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col">Serviço</th>
+              <th scope="col">Tempo médio</th>
+              <th scope="col" class="num">Valor inicial</th>
+            </tr>
+          </thead>
+          <tbody id="services-tbody"></tbody>
+        </table>
+      </div>
+      <p class="footnote" id="price-footnote"></p>
+    </section>
+
+    <section class="practice-section" id="pratica" aria-labelledby="practice-heading">
+      <div class="practice-box" data-editable="Serviços em prática">
+        <div>
+          <h2 id="practice-heading"></h2>
+          <p id="practice-note"></p>
+          <ul class="practice-list" id="practice-list"></ul>
+        </div>
+        <div class="practice-cta-col">
+          <a class="cta-moss" id="practice-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="practice-cta-label">Consultar vagas de prática</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours-section" id="horarios" aria-labelledby="hours-heading">
+      <div class="hours-grid">
+        <div>
+          <h2 id="hours-heading">Horários da semana</h2>
+          <dl class="hours-list" id="hours-list" data-editable="Horários da semana"></dl>
+        </div>
+        <div>
+          <h2>Pagamentos e avisos</h2>
+          <ul class="stamp-list" id="payments-list" data-editable="Formas de pagamento"></ul>
+          <p class="walkin-text" id="walkin-note"></p>
+          <p class="story-short" id="story-short"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="sheet footer-inner">
+      <span id="footer-brand"></span>
+      <span id="footer-demo"></span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Contato rápido">
+    <a class="mobile-cta" id="mobile-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Agendar no WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/helpers.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
