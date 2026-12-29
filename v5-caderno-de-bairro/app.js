@@ -18,7 +18,12 @@
   document.getElementById("addr-phone").textContent = `WhatsApp: ${data.contact.phoneDisplay}`;
   document.getElementById("maps-link").href = helpers.googleMapsUrl(true);
   document.getElementById("waze-link").href = helpers.wazeUrl(true);
-  document.getElementById("maps-embed").src = helpers.googleMapsEmbedUrl(true);
+  helpers.renderInteractiveMap(document.getElementById("maps-canvas"), {
+    title: data.brand.studioName,
+    pinFill: "#B5462A",
+    pinStroke: "#FAF5ED",
+    pinDot: "#FAF5ED",
+  });
 
   document.getElementById("booking-policy").textContent = data.contact.bookingPolicy;
 

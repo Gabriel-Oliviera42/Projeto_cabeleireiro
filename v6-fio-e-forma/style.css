@@ -366,16 +366,22 @@ button:focus-visible {
 }
 
 .tab-map-wrap {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   margin-top: 28px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
 }
 
-.tab-map-wrap iframe {
-  display: block;
+.tab-map-wrap .salon-map-canvas {
   width: 100%;
   height: 290px;
-  border: 0;
+}
+
+.tab-map-wrap .salon-map-fallback {
+  min-height: 290px;
+  color: var(--muted);
 }
 
 /* Minimal geometric strand strip */

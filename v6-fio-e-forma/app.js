@@ -58,9 +58,9 @@
   document.getElementById("footer-brand").textContent = `${data.brand.studioName}, ${data.brand.ownerFullName}, ${area}`;
   document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.instagramHandle;
 
-  // Accessible keyboard-navigable tabs + on-demand map iframe load
-  const mapFrame = document.getElementById("local-map-embed");
-  let mapLoaded = false;
+  // Accessible keyboard-navigable tabs + on-demand interactive map load
+  const mapCanvas = document.getElementById("local-map-canvas");
+  let mapController = null;
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   function activateTab(nextTab, moveFocus) {
     tabs.forEach((tab) => {
@@ -70,9 +70,17 @@
       const panel = document.getElementById(tab.getAttribute("aria-controls"));
       if (panel) panel.hidden = !active;
     });
-    if (nextTab.id === "tab-local" && mapFrame && !mapLoaded) {
-      mapFrame.src = helpers.googleMapsEmbedUrl(true);
-      mapLoaded = true;
+    if (nextTab.id === "tab-local" && mapCanvas) {
+      if (!mapController) {
+        mapController = helpers.renderInteractiveMap(mapCanvas, {
+          title: data.brand.studioName,
+          pinFill: "#C4162C",
+          pinStroke: "#FFFFFF",
+          pinDot: "#FFFFFF",
+        });
+      } else {
+        setTimeout(() => mapController.refresh(), 40);
+      }
     }
     if (moveFocus) nextTab.focus();
   }

@@ -3,6 +3,33 @@
   const logos = window.SALON_LOGOS;
   if (!data) return;
 
+  // Populate official SVG monogram on V7 standalone spotlight card
+  const v7Mark = document.getElementById("v7-spotlight-logo");
+  if (v7Mark && logos && logos[0]) {
+    v7Mark.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="${logos[0].name}"><g fill="currentColor">${logos[0].svgInner}</g></svg>`;
+  }
+
+  // Copy standalone V7 link button
+  const copyBtn = document.getElementById("copy-v7-link");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const v7Url = new URL("./v7-esmeralda-e-ouro/", window.location.href).href;
+      const done = () => {
+        copyBtn.textContent = "Link da V7 copiado!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copiar link da V7";
+        }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v7Url).then(done).catch(() => {
+          window.prompt("Copie o link separado da Versão 7:", v7Url);
+        });
+      } else {
+        window.prompt("Copie o link separado da Versão 7:", v7Url);
+      }
+    });
+  }
+
   // Populate 3 mini vector logo tiles in the Logo Studio banner
   const previewRow = document.getElementById("logos-preview-row");
   if (previewRow && logos) {
@@ -18,10 +45,11 @@
     });
   }
 
+  // Populate the 6 alternative versions for in-person presentation
   const grid = document.getElementById("versions-grid");
   data.versions.forEach((v, idx) => {
     const article = document.createElement("article");
-    article.className = `version-card${v.featured ? " is-featured" : ""}`;
+    article.className = "version-card";
 
     const previewHtml = v.previewImage
       ? `<img src="${v.previewImage}" alt="Prévia visual da versão ${v.title}" loading="${idx < 2 ? "eager" : "lazy"}" />`

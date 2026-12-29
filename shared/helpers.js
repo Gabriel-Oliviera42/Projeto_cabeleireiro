@@ -98,8 +98,8 @@ window.SalonHelpers = (function () {
     window.dispatchEvent(new CustomEvent("salon:clockchange"));
   }
 
-  function getSalonClock() {
-    const sim = readSimulatedClock();
+  function getSalonClock(realTimeOnly) {
+    const sim = realTimeOnly ? null : readSimulatedClock();
     if (sim) {
       return {
         dayIndex: sim.dayIndex,
@@ -144,9 +144,10 @@ window.SalonHelpers = (function () {
     }
   }
 
-  function getOpenStatus() {
+  function getOpenStatus(options) {
+    const opts = options || {};
     const hours = window.SALON_DATA.hours;
-    const clock = getSalonClock();
+    const clock = getSalonClock(Boolean(opts.realTimeOnly));
     const todayIdx = clock.dayIndex;
     const nowMin = clock.minutes;
     const today = hours.find((h) => h.dayIndex === todayIdx);
@@ -224,9 +225,189 @@ window.SalonHelpers = (function () {
     });
   }
 
-  function onClockChange(callback) {
-    callback(getOpenStatus());
-    window.addEventListener("salon:clockchange", () => callback(getOpenStatus()));
+  function onClockChange(callback, options) {
+    const opts = options || {};
+    callback(getOpenStatus(opts));
+    if (!opts.realTimeOnly) {
+      window.addEventListener("salon:clockchange", () => callback(getOpenStatus(opts)));
+    }
+  }
+
+  let leafletPromise = null;
+  function ensureLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leafletPromise) return leafletPromise;
+
+    leafletPromise = new Promise((resolve, reject) => {
+      if (!document.getElementById("salon-leaflet-css")) {
+        const link = document.createElement("link");
+        link.id = "salon-leaflet-css";
+        link.rel = "stylesheet";
+        link.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";
+        document.head.appendChild(link);
+      }
+      if (!document.getElementById("salon-map-base-css")) {
+        const st = document.createElement("style");
+        st.id = "salon-map-base-css";
+        st.textContent = `
+          .salon-map-canvas {
+            position: relative;
+            z-index: 1;
+            isolation: isolate;
+            width: 100%;
+            min-height: 280px;
+          }
+          .salon-map-canvas .leaflet-container {
+            width: 100%;
+            height: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #e9ece8;
+          }
+          .salon-map-canvas .leaflet-popup-content-wrapper {
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+          }
+          .salon-map-canvas .leaflet-popup-content {
+            margin: 10px 14px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #161616;
+          }
+          .salon-map-popup strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: #111111;
+          }
+          .salon-map-popup span {
+            display: block;
+            color: #444444;
+          }
+          .salon-map-popup a {
+            display: inline-block;
+            margin-top: 6px;
+            color: #0b57d0;
+            font-weight: 600;
+            text-decoration: underline;
+          }
+          .salon-map-fallback {
+            height: 100%;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+            padding: 24px;
+            font-size: 14px;
+          }
+          .salon-map-fallback a {
+            font-weight: 600;
+            text-decoration: underline;
+          }
+          .salon-pin-icon {
+            background: transparent;
+            border: 0;
+          }
+        `;
+        document.head.appendChild(st);
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";
+      script.async = true;
+      script.onload = () => (window.L ? resolve(window.L) : reject(new Error("Leaflet unavailable")));
+      script.onerror = () => reject(new Error("Leaflet script failed"));
+      document.head.appendChild(script);
+    });
+    return leafletPromise;
+  }
+
+  function renderInteractiveMap(containerEl, options) {
+    if (!containerEl) return { refresh: function () {} };
+    const d = window.SALON_DATA;
+    const opts = options || {};
+    const coords = (d.brand && d.brand.coordinates) || { lat: -21.3598577, lng: -46.1500314 };
+    const pinFill = opts.pinFill || "#05190F";
+    const pinStroke = opts.pinStroke || "#E3BE75";
+    const pinDot = opts.pinDot || "#E3BE75";
+    const title = opts.title || d.brand.professionalName || d.brand.studioName;
+    const zoom = opts.zoom || 16;
+    const routeUrl = googleMapsUrl(true);
+
+    containerEl.innerHTML = `
+      <div class="salon-map-fallback">
+        <span>Carregando mapa de ${d.brand.streetAddress}, ${formatArea()}...</span>
+        <a href="${routeUrl}" target="_blank" rel="noopener noreferrer">Abrir localização no Google Maps</a>
+      </div>
+    `;
+
+    let mapInstance = null;
+    const controller = {
+      refresh: function () {
+        if (mapInstance) {
+          mapInstance.invalidateSize();
+          mapInstance.setView([coords.lat + 0.00055, coords.lng], zoom, { animate: false });
+        }
+      },
+    };
+
+    ensureLeaflet()
+      .then((L) => {
+        containerEl.innerHTML = "";
+        const map = L.map(containerEl, {
+          scrollWheelZoom: false,
+          zoomControl: false,
+        }).setView([coords.lat + 0.00055, coords.lng], zoom);
+
+        L.control.zoom({ position: "bottomright" }).addTo(map);
+
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap",
+          maxZoom: 19,
+        }).addTo(map);
+
+        const pinIcon = L.divIcon({
+          className: "salon-pin-icon",
+          html: `<svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 2C9.716 2 3 8.716 3 17c0 10.5 13.4 23.6 14.1 24.3a1.3 1.3 0 0 0 1.8 0C19.6 40.6 33 27.5 33 17 33 8.716 26.284 2 18 2Z" fill="${pinFill}" stroke="${pinStroke}" stroke-width="2.5"/><circle cx="18" cy="17" r="5.5" fill="${pinDot}"/></svg>`,
+          iconSize: [36, 44],
+          iconAnchor: [18, 43],
+          popupAnchor: [0, -38],
+        });
+
+        const popupHtml = `
+          <div class="salon-map-popup">
+            <strong>${title}</strong>
+            <span>${d.brand.streetAddress}</span>
+            <span>${formatArea()}</span>
+            <a href="${routeUrl}" target="_blank" rel="noopener noreferrer">Traçar rota no Google Maps</a>
+          </div>
+        `;
+
+        L.marker([coords.lat, coords.lng], { icon: pinIcon })
+          .addTo(map)
+          .bindPopup(popupHtml, { maxWidth: 230, autoPan: false })
+          .openPopup();
+
+        mapInstance = map;
+        setTimeout(() => map.invalidateSize(), 180);
+
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(() => map.invalidateSize());
+          ro.observe(containerEl);
+        }
+      })
+      .catch(() => {
+        containerEl.innerHTML = `
+          <div class="salon-map-fallback">
+            <span>${d.brand.streetAddress}, ${formatArea()}</span>
+            <a href="${routeUrl}" target="_blank" rel="noopener noreferrer">Abrir localização no Google Maps</a>
+          </div>
+        `;
+      });
+
+    return controller;
   }
 
   function initDemoDock(currentVersionId, theme) {
@@ -584,6 +765,7 @@ window.SalonHelpers = (function () {
     getOpenStatus,
     renderHoursList,
     onClockChange,
+    renderInteractiveMap,
     initDemoDock,
   };
 })();

@@ -479,17 +479,6 @@ input:focus-visible + .check-box {
   color: var(--gold) !important;
 }
 
-.logo-studio-link {
-  margin-top: 20px !important;
-  font-size: var(--text-sm);
-}
-
-.logo-studio-link a {
-  color: var(--gold);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
 /* Hours & Map */
 .visit-grid {
   display: grid;
@@ -562,33 +551,53 @@ input:focus-visible + .check-box {
   margin: 18px 0 20px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 10px 12px;
 }
 
 .map-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--gold);
-  text-decoration: underline;
-  transition: color 160ms var(--ease);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
 }
 
 .map-links a:hover {
-  color: var(--ink);
+  background: rgba(227, 190, 117, 0.14);
+  border-color: var(--gold);
+  color: var(--gold-hover);
 }
 
 .map-frame {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
 }
 
-.map-frame iframe {
-  display: block;
+.map-frame .salon-map-canvas {
   width: 100%;
-  height: 270px;
-  border: 0;
+  height: 300px;
+}
+
+.map-frame .salon-map-fallback {
+  min-height: 300px;
+  color: var(--muted);
+}
+
+.map-frame .salon-map-fallback a {
+  color: var(--gold);
 }
 
 /* Footer */
@@ -632,6 +641,13 @@ input:focus-visible + .check-box {
 }
 
 @media (max-width: 900px) {
+  .site-header {
+    background: rgba(5, 25, 15, 0.88);
+    border-bottom-color: rgba(227, 190, 117, 0.14);
+    backdrop-filter: blur(8px);
+    padding: 13px 0;
+  }
+
   .picker-layout,
   .space-grid,
   .visit-grid {
@@ -643,25 +659,56 @@ input:focus-visible + .check-box {
   }
 
   .hero {
-    min-height: 82dvh;
-    align-items: flex-end;
-    padding: 108px 0 56px;
+    min-height: auto;
+    display: block;
+    padding: 58px 0 48px;
   }
 
-  .hero-emblem {
-    width: 78px;
-    height: 78px;
-    margin-bottom: 12px;
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .hero-media img {
+    object-position: 88% 14%;
   }
 
   .hero-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(5, 25, 15, 0.55) 0%,
-      rgba(5, 25, 15, 0.18) 32%,
-      rgba(5, 25, 15, 0.92) 66%,
-      rgba(5, 25, 15, 0.99) 100%
-    );
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 25, 15, 0.48) 0%,
+        rgba(5, 25, 15, 0) 24%,
+        rgba(5, 25, 15, 0) 50%,
+        rgba(5, 25, 15, 0.82) 82%,
+        #05190f 100%
+      );
+  }
+
+  .hero-content {
+    margin-top: -40px;
+  }
+
+  .hero-emblem {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 8.6vw, 3.1rem);
+  }
+
+  .hero-copy {
+    margin: 14px 0 12px;
+  }
+
+  .hero-status {
+    margin-bottom: 22px;
   }
 }
 
@@ -695,8 +742,20 @@ input:focus-visible + .check-box {
     font-size: 0.8125rem;
   }
 
-  .map-frame iframe {
-    height: 230px;
+  .hero {
+    padding: 54px 0 40px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .map-frame .salon-map-canvas {
+    height: 290px;
+  }
+
+  .map-frame .salon-map-fallback {
+    min-height: 290px;
   }
 
   .mobile-bar {
@@ -710,6 +769,16 @@ input:focus-visible + .check-box {
     background: rgba(5, 25, 15, 0.96);
     border-top: 1px solid var(--line-strong);
     backdrop-filter: blur(8px);
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 220ms var(--ease), opacity 220ms var(--ease);
+  }
+
+  .mobile-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .mobile-cta {

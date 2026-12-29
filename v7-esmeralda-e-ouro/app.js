@@ -69,6 +69,12 @@
       names.length === 0 ? `WhatsApp · ${data.contact.phoneDisplay}` : ctaLabel;
   }
 
+  const mobileBar = document.getElementById("mobile-bar");
+  function syncMobileBar() {
+    if (!mobileBar) return;
+    mobileBar.classList.toggle("is-visible", window.scrollY > 340 || selected.size > 0);
+  }
+
   allOptions.forEach((opt) => {
     const label = document.createElement("label");
     label.className = "check-item";
@@ -96,6 +102,7 @@
         label.classList.remove("is-selected");
       }
       updateSummary();
+      syncMobileBar();
     });
     (opt.group === "main" ? mainChecklist : practiceChecklist).appendChild(label);
   });
@@ -118,18 +125,18 @@
   });
   document.getElementById("story-quote").textContent = data.story.quote;
   document.getElementById("story-signature").textContent = `${displayName} (${data.brand.ownerFullName}), ${area}`;
-  if (data.isDemo) {
-    document.getElementById("logo-studio-wrap").hidden = false;
-  }
 
-  // Live Brasília clock & hours
+  // Live Brasília clock & hours (real time only on standalone site)
   const statusEl = document.getElementById("live-status");
   const hoursList = document.getElementById("hours-list");
-  helpers.onClockChange((status) => {
-    statusEl.textContent = `${status.text}, em ${area}.`;
-    statusEl.classList.toggle("is-open", status.isOpen);
-    helpers.renderHoursList(hoursList, status);
-  });
+  helpers.onClockChange(
+    (status) => {
+      statusEl.textContent = `${status.text}, em ${area}.`;
+      statusEl.classList.toggle("is-open", status.isOpen);
+      helpers.renderHoursList(hoursList, status);
+    },
+    { realTimeOnly: true }
+  );
 
   document.getElementById("walkin-note").textContent = data.contact.walkInNote;
   document.getElementById("payments-line").textContent = `${data.payments.join(", ")}.`;
@@ -139,15 +146,21 @@
   document.getElementById("address-ref").textContent = data.brand.addressReference;
   document.getElementById("maps-link").href = helpers.googleMapsUrl(true);
   document.getElementById("waze-link").href = helpers.wazeUrl(true);
-  document.getElementById("maps-embed").src = helpers.googleMapsEmbedUrl(true);
+  helpers.renderInteractiveMap(document.getElementById("maps-canvas"), {
+    title: displayName,
+    pinFill: "#05190F",
+    pinStroke: "#E3BE75",
+    pinDot: "#E3BE75",
+  });
 
   document.getElementById("footer-brand").textContent = `${displayName}, ${data.brand.professionalTitle || "Cabeleireira"}, ${area}`;
-  document.getElementById("footer-demo").textContent = data.isDemo ? data.demoNotice : data.contact.phoneDisplay;
+  document.getElementById("footer-demo").textContent = `Atendimento com hora marcada · ${data.contact.phoneDisplay}`;
 
   const header = document.getElementById("site-header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    syncMobileBar();
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
-
-  helpers.initDemoDock("v7-esmeralda-e-ouro", "dark");
 })();

@@ -2,12 +2,12 @@
  * ============================================================================
  * DADOS CENTRALIZADOS DO SALÃO (EDITE APENAS ESTE ARQUIVO)
  * ============================================================================
- * Todas as 7 versões visuais, o estúdio de logos e a vitrine principal leem
- * este mesmo arquivo.
+ * A versão principal independente (V7), o estúdio de logos e as outras 6
+ * versões para apresentação presencial leem este mesmo arquivo.
  *
  * Já preenchidos: marca Márcia Bastos, nome completo Márcia Alessandra Oliveira,
- * WhatsApp 99726-5376 (DDD 35 assumido de Areado, MG), endereço e valores
- * iniciais de corte masculino (R$ 20) e barba (R$ 5).
+ * WhatsApp 99726-5376 (DDD 35 assumido de Areado, MG), endereço com coordenadas
+ * verificadas e valores iniciais de corte masculino (R$ 20) e barba (R$ 5).
  *
  * Ainda ilustrativos: Instagram, horários, serviços/valores femininos e fotos
  * em /assets/images/.
@@ -15,7 +15,7 @@
  * Quando aprovar a versão final:
  * 1. Confirme o DDD do WhatsApp e ajuste horários, Instagram e preços abaixo.
  * 2. Substitua as fotos ilustrativas em /assets/images/ por fotos reais.
- * 3. Mude `isDemo: false` para esconder a barra flutuante de demonstração.
+ * 3. Mude `isDemo: false` para esconder a barra flutuante nas versões 1 a 6.
  * ============================================================================
  */
 window.SALON_DATA = {
@@ -41,6 +41,10 @@ window.SALON_DATA = {
     addressReference: "Atendimento em espaço reservado na garagem.",
     privacyNote: "Atendimento em espaço residencial em Areado. O endereço exato é confirmado ao agendar no WhatsApp.",
     mapsQuery: "Rua Olímpio Batista dos Santos, 170, Areado, MG, 37140-000, Brasil",
+    coordinates: {
+      lat: -21.3598577,
+      lng: -46.1500314,
+    },
   },
 
   contact: {
@@ -193,7 +197,20 @@ window.SALON_DATA = {
 
   priceFootnote: "Valores ilustrativos para cabelo curto a médio. Fios longos ou muito volumosos são confirmados no WhatsApp.",
 
-  // Descrição das 7 versões exibidas na vitrine principal (index.html)
+  // Versão principal independente (link separado para enviar direto à cliente)
+  featuredVersion: {
+    id: "v7-esmeralda-e-ouro",
+    title: "Esmeralda e Ouro",
+    style: "Site principal inspirado na identidade atual dela",
+    summary: "Verde-esmeralda profundo, dourado champanhe e a logo oficial redesenhada em vetor a partir da foto da conta dela. Fica totalmente isolada das outras 6 versões.",
+    tests: "Logo oficial em SVG, seletor completo de serviços para WhatsApp, status ao vivo e mapa interativo.",
+    path: "./v7-esmeralda-e-ouro/index.html",
+    previewImage: "./assets/images/v7_hero.jpg",
+    swatches: ["#05190F", "#E3BE75", "#F7F2E7"],
+    paletteLabel: "Esmeralda, ouro e marfim",
+  },
+
+  // Outras 6 versões alternativas para apresentação presencial (a barra flutuante circula apenas entre estas 6)
   versions: [
     {
       id: "v1-luz-da-manha",
@@ -244,7 +261,7 @@ window.SALON_DATA = {
       title: "Caderno de Bairro",
       style: "Retrô afetivo e artesanal",
       summary: "Papel creme, telha e verde-musgo inspirados em papelaria e ficha de salão brasileira. Direto e muito legível.",
-      tests: "Endereço completo com mapa interativo incorporado (Google Maps), Waze e bloco corte R$ 20 / barba R$ 5.",
+      tests: "Endereço completo com mapa interativo, atalhos Google Maps e Waze e bloco corte R$ 20 / barba R$ 5.",
       path: "./v5-caderno-de-bairro/index.html",
       previewImage: "./assets/images/v5_tools.jpg",
       swatches: ["#F4ECE0", "#B5462A", "#264635"],
@@ -260,18 +277,6 @@ window.SALON_DATA = {
       previewImage: null,
       swatches: ["#FAFAFA", "#111111", "#C81D32"],
       paletteLabel: "Giz, tinta e cereja",
-    },
-    {
-      id: "v7-esmeralda-e-ouro",
-      title: "Esmeralda e Ouro",
-      style: "Inspirada na identidade atual dela",
-      featured: true,
-      summary: "Verde-esmeralda profundo, dourado champanhe e a logo oficial redesenhada em vetor a partir da foto da conta dela.",
-      tests: "Logo oficial em SVG, seletor completo de serviços para WhatsApp, status ao vivo e mapa incorporado.",
-      path: "./v7-esmeralda-e-ouro/index.html",
-      previewImage: "./assets/images/v7_hero.jpg",
-      swatches: ["#05190F", "#E3BE75", "#F7F2E7"],
-      paletteLabel: "Esmeralda, ouro e marfim",
     },
   ],
 };
