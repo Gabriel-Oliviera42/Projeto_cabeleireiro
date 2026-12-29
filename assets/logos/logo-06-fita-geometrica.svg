@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-06-title">
+  <title id="logo-06-title">Márcia Bastos — Fita Geométrica M</title>
+  <g id="symbol" fill="#E3BE75">
+    <!-- M escultural moderno formado por duas fitas dobradas com corte diagonal de espaço negativo -->
+    <path d="M 36 196 L 36 60 L 72 60 L 128 157 L 110 188 L 66 111.8 L 66 196 Z"/>
+    <path d="M 220 196 L 220 60 L 184 60 L 128 157 L 146 188 L 190 111.8 L 190 196 Z"/>
+    <!-- Filete horizontal minimalista ancorando a assinatura -->
+    <rect x="96" y="196" width="64" height="10" rx="5"/>
+  </g>
+</svg>

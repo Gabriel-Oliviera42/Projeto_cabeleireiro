@@ -465,17 +465,21 @@ window.SalonHelpers = (function () {
         </div>
       </div>
       <nav class="demo-dock" aria-label="Navegação dos protótipos">
-        <a href="../index.html" title="Voltar para as 6 versões">
+        <a href="../index.html" title="Voltar para as ${versions.length} versões">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          <span>6 versões</span>
+          <span>${versions.length} versões</span>
         </a>
         <span class="demo-dock-sep" aria-hidden="true"></span>
         <a href="../${prev.id}/index.html" aria-label="Versão anterior: ${prev.title}" title="Anterior: ${prev.title}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </a>
-        <span class="demo-dock-step">${idx + 1}/6</span>
+        <span class="demo-dock-step">${idx + 1}/${versions.length}</span>
         <a href="../${next.id}/index.html" aria-label="Próxima versão: ${next.title}" title="Próxima: ${next.title}">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <span class="demo-dock-sep demo-dock-hide-sm" aria-hidden="true"></span>
+        <a href="../logos/index.html" class="demo-dock-hide-sm" title="Ver protótipos de logos">
+          <span>Logos</span>
         </a>
         <span class="demo-dock-sep" aria-hidden="true"></span>
         <button type="button" id="toggle-clock-btn" aria-expanded="false" aria-controls="demo-clock-popover" title="Simular outro dia e horário">

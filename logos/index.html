@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+  <title>Protótipos de Logos | Márcia Bastos</title>
+  <meta name="description" content="Explore 6 propostas de logotipo vetorial em SVG para Márcia Bastos Cabeleireira, teste em diferentes fundos, veja aplicações reais e baixe em SVG ou PNG." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Vitrine de sites</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação do estúdio de logos">
+        <a href="#propostas">Propostas</a>
+        <a href="#aplicacoes">Aplicações</a>
+        <a href="../v7-esmeralda-e-ouro/index.html">Ver na V7</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="container intro-grid">
+        <div>
+          <h1 id="page-title">Protótipos de logo para Márcia Bastos</h1>
+          <p class="intro-copy">Seis propostas vetoriais em SVG puro (sem depender de fonte instalada, nítidas de 16 px até uma placa de fachada). A primeira proposta é o redesenho fiel do monograma da foto atual e já está aplicada na versão 7 (Esmeralda e Ouro).</p>
+        </div>
+        <div class="surface-control">
+          <span class="control-label" id="surface-label">Testar fundo e cor</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="surface-label" id="surface-switcher">
+            <button type="button" role="radio" aria-checked="true" data-surface="emerald">Esmeralda</button>
+            <button type="button" role="radio" aria-checked="false" data-surface="cream">Creme</button>
+            <button type="button" role="radio" aria-checked="false" data-surface="noir">Preto</button>
+            <button type="button" role="radio" aria-checked="false" data-surface="mono">1 cor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="propostas" aria-labelledby="proposals-heading">
+      <div class="container">
+        <h2 id="proposals-heading">As seis direções vetoriais</h2>
+        <p class="section-copy">Cada cartão mostra o símbolo grande, a assinatura com o nome, o teste de redução real (48 px, 24 px e 16 px) e download pronto em SVG ou PNG (1024 px).</p>
+        <div class="logos-grid" id="logos-grid"></div>
+      </div>
+    </section>
+
+    <section class="section mockups-section" id="aplicacoes" aria-labelledby="mockups-heading">
+      <div class="container">
+        <div class="mockups-head">
+          <div>
+            <h2 id="mockups-heading">Como fica no dia a dia</h2>
+            <p class="section-copy">Selecione qualquer logo abaixo para visualizar no perfil do WhatsApp, cartão de visita, placa da garagem e bordado de 1 cor.</p>
+          </div>
+          <label class="select-wrap">
+            <span>Logo em teste</span>
+            <select id="mockup-selector"></select>
+          </label>
+        </div>
+
+        <div class="mockups-grid" id="mockups-grid">
+          <article class="mockup-card">
+            <h3>Perfil WhatsApp e Instagram</h3>
+            <div class="mockup-stage stage-social">
+              <div class="avatar-ring">
+                <div class="avatar-circle" id="mock-avatar"></div>
+              </div>
+              <div class="social-meta">
+                <strong id="mock-social-name">Márcia Bastos</strong>
+                <span>Cabeleireira Profissional · Areado, MG</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mockup-card">
+            <h3>Cartão de visita</h3>
+            <div class="mockup-stage stage-card">
+              <div class="biz-card">
+                <div class="biz-top">
+                  <div class="biz-logo" id="mock-card-logo"></div>
+                  <div>
+                    <strong class="biz-name">MÁRCIA BASTOS</strong>
+                    <span class="biz-sub">Cabeleireira Profissional</span>
+                  </div>
+                </div>
+                <div class="biz-bottom">
+                  <span id="mock-card-phone">(35) 99726-5376</span>
+                  <span id="mock-card-address">Rua Olímpio Batista dos Santos, 170 · Areado, MG</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mockup-card">
+            <h3>Placa da entrada</h3>
+            <div class="mockup-stage stage-sign">
+              <div class="wall-sign">
+                <div class="sign-logo" id="mock-sign-logo"></div>
+                <div class="sign-rule" aria-hidden="true"></div>
+                <div class="sign-text">
+                  <strong>MÁRCIA BASTOS</strong>
+                  <span>cabeleireira</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="mockup-card">
+            <h3>Avental ou toalha (1 cor)</h3>
+            <div class="mockup-stage stage-fabric">
+              <div class="fabric-patch">
+                <div class="fabric-logo" id="mock-fabric-logo"></div>
+                <span>MÁRCIA BASTOS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Arquivos vetoriais originais em <code>assets/logos/</code> (prontos para gráfica, Canva e web).</span>
+      <a href="../v7-esmeralda-e-ouro/index.html">Abrir Landing Page 7 (Esmeralda e Ouro)</a>
+    </div>
+  </footer>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/logos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

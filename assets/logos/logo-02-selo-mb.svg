@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-02-title">
+  <title id="logo-02-title">Márcia Bastos — Selo Monograma MB</title>
+  <g id="symbol" fill="#E3BE75">
+    <!-- Anel externo com corte óptico -->
+    <path fill-rule="evenodd" d="M 128 18 A 110 110 0 1 1 127.9 18 Z M 128 26 A 102 102 0 1 0 128.1 26 Z"/>
+    <!-- Anel interno sutil -->
+    <path fill-rule="evenodd" d="M 128 36 A 92 92 0 1 1 127.9 36 Z M 128 40 A 88 88 0 1 0 128.1 40 Z"/>
+    <!-- Monograma MB compartilhando a haste central -->
+    <path fill-rule="evenodd" d="M 60 80 L 82 80 L 106 138 L 130 80 L 160 80 C 181 80 194 90 194 106 C 194 117 187 125 176 128 C 190 131 198 141 198 154 C 198 172 184 184 160 184 L 132 184 L 132 108 L 108 164 L 102 164 L 78 108 L 78 184 L 60 184 Z M 148 94 L 148 122 L 159 122 C 170 122 177 117 177 108 C 177 99 170 94 159 94 Z M 148 136 L 148 170 L 161 170 C 173 170 180 164 180 153 C 180 142 173 136 161 136 Z"/>
+  </g>
+</svg>

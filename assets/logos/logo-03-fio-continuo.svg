@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-03-title">
+  <title id="logo-03-title">Márcia Bastos — Fio Editorial M</title>
+  <g id="symbol" fill="#E3BE75">
+    <!-- M editorial caligráfico com contraste de traço fino/cheio e cauda em mecha fluida -->
+    <path d="M 38 186 C 46 130 58 78 72 58 C 75 54 81 54 84 59 L 128 138 L 168 59 C 171 54 178 54 181 59 C 194 82 204 128 208 172 C 210 186 218 190 228 184 L 232 192 C 214 204 196 194 192 170 C 188 140 182 108 174 86 L 132 166 C 129 172 121 172 118 166 L 78 92 C 68 118 60 152 54 186 Z"/>
+    <!-- Onda delicada sob o monograma evocando movimento de cabelo escovado -->
+    <path d="M 42 204 C 86 190 132 214 184 200 C 198 196 210 198 220 202 L 216 210 C 206 206 196 206 184 209 C 132 223 86 200 46 212 Z"/>
+  </g>
+</svg>

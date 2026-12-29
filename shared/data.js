@@ -2,49 +2,52 @@
  * ============================================================================
  * DADOS CENTRALIZADOS DO SALÃO (EDITE APENAS ESTE ARQUIVO)
  * ============================================================================
- * Todas as 6 versões visuais e a vitrine principal leem este mesmo arquivo.
+ * Todas as 7 versões visuais, o estúdio de logos e a vitrine principal leem
+ * este mesmo arquivo.
  *
- * Já preenchidos: nome da profissional, endereço e valores iniciais de prática.
- * Ainda ilustrativos: telefone/WhatsApp, Instagram, horários, serviços
- * femininos e fotos em /assets/images/.
+ * Já preenchidos: marca Márcia Bastos, nome completo Márcia Alessandra Oliveira,
+ * WhatsApp 99726-5376 (DDD 35 assumido de Areado, MG), endereço e valores
+ * iniciais de corte masculino (R$ 20) e barba (R$ 5).
+ *
+ * Ainda ilustrativos: Instagram, horários, serviços/valores femininos e fotos
+ * em /assets/images/.
  *
  * Quando aprovar a versão final:
- * 1. Troque o WhatsApp (apenas dígitos com 55 + DDD), Instagram, horários
- *    e valores abaixo.
- * 2. Se quiser, preencha `neighborhood` (bairro) e `addressReference`.
- * 3. Substitua as fotos ilustrativas em /assets/images/ por fotos reais.
- * 4. Mude `isDemo: false` para esconder a barra discreta de demonstração
- *    (incluindo o simulador de horário e o botão "Campos editáveis").
+ * 1. Confirme o DDD do WhatsApp e ajuste horários, Instagram e preços abaixo.
+ * 2. Substitua as fotos ilustrativas em /assets/images/ por fotos reais.
+ * 3. Mude `isDemo: false` para esconder a barra flutuante de demonstração.
  * ============================================================================
  */
 window.SALON_DATA = {
   isDemo: true,
-  demoNotice: "Modelo em revisão: telefone, Instagram, horários e fotos ainda são ilustrativos.",
+  demoNotice: "Protótipo em revisão: Instagram, horários, preços femininos e fotos ainda são ilustrativos.",
   timezone: "America/Sao_Paulo",
 
   brand: {
     ownerFirstName: "Márcia",
     ownerFullName: "Márcia Alessandra Oliveira",
-    studioName: "Espaço Márcia",
+    professionalName: "Márcia Bastos",
+    professionalTitle: "Cabeleireira Profissional",
+    studioName: "Márcia Bastos",
     shortWordmark: "Márcia",
     tagline: "Cuidado com seu cabelo, pertinho de você.",
     subtitle: "Escova, chapinha, hidratação e finalização em um espaço reservado e acolhedor em Areado.",
     cityState: "Areado, MG",
-    // Opcional: preencha o bairro se quiser exibir junto à cidade (ex.: "Centro")
+    // Opcional: preencha o bairro se quiser exibir junto à cidade
     neighborhood: "",
     postalCode: "37140-000",
     streetAddress: "Rua Olímpio Batista dos Santos, 170",
-    // Opcional: adicione um ponto de referência real (ex.: cor do portão)
+    // Opcional: adicione um ponto de referência real
     addressReference: "Atendimento em espaço reservado na garagem.",
     privacyNote: "Atendimento em espaço residencial em Areado. O endereço exato é confirmado ao agendar no WhatsApp.",
     mapsQuery: "Rua Olímpio Batista dos Santos, 170, Areado, MG, 37140-000, Brasil",
   },
 
   contact: {
-    // Formato: 55 + DDD + número (somente dígitos) — SUBSTITUA PELO NÚMERO REAL
-    whatsappDigits: "5535900000000",
-    phoneDisplay: "(35) 90000-0000",
-    instagramHandle: "@espacomarcia.exemplo",
+    // Formato: 55 + DDD + número (extraído da arte: 99726-5376; confirme o DDD 35)
+    whatsappDigits: "5535997265376",
+    phoneDisplay: "(35) 99726-5376",
+    instagramHandle: "@marciabastos.exemplo",
     instagramUrl: "https://instagram.com/",
     defaultMessage: "Oi, Márcia! Vi seu site e queria ver os horários disponíveis.",
     bookingPolicy: "Atendimento com hora marcada para cuidar de você sem pressa.",
@@ -52,9 +55,9 @@ window.SALON_DATA = {
   },
 
   story: {
-    title: "Um espaço pequeno, feito com carinho",
+    title: "Um espaço reservado, feito com carinho",
     paragraphs: [
-      "O cantinho nasceu na garagem de casa, com atenção aos detalhes e foco em um atendimento tranquilo, limpo e acolhedor aqui em Areado.",
+      "O espaço nasceu na garagem de casa, com atenção aos detalhes e foco em um atendimento tranquilo, limpo e acolhedor aqui em Areado.",
       "A ideia é deixar você pronta e confiante para o dia a dia ou para o fim de semana, com cuidado individual e sem a correria de salão cheio.",
     ],
     quote: "Você não precisa ir longe para sair com o cabelo leve e bem cuidado.",
@@ -190,7 +193,7 @@ window.SALON_DATA = {
 
   priceFootnote: "Valores ilustrativos para cabelo curto a médio. Fios longos ou muito volumosos são confirmados no WhatsApp.",
 
-  // Descrição das 6 versões exibidas na vitrine principal (index.html)
+  // Descrição das 7 versões exibidas na vitrine principal (index.html)
   versions: [
     {
       id: "v1-luz-da-manha",
@@ -257,6 +260,18 @@ window.SALON_DATA = {
       previewImage: null,
       swatches: ["#FAFAFA", "#111111", "#C81D32"],
       paletteLabel: "Giz, tinta e cereja",
+    },
+    {
+      id: "v7-esmeralda-e-ouro",
+      title: "Esmeralda e Ouro",
+      style: "Inspirada na identidade atual dela",
+      featured: true,
+      summary: "Verde-esmeralda profundo, dourado champanhe e a logo oficial redesenhada em vetor a partir da foto da conta dela.",
+      tests: "Logo oficial em SVG, seletor completo de serviços para WhatsApp, status ao vivo e mapa incorporado.",
+      path: "./v7-esmeralda-e-ouro/index.html",
+      previewImage: "./assets/images/v7_hero.jpg",
+      swatches: ["#05190F", "#E3BE75", "#F7F2E7"],
+      paletteLabel: "Esmeralda, ouro e marfim",
     },
   ],
 };

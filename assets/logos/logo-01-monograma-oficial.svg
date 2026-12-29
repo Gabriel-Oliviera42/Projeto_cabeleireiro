@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-01-title">
+  <title id="logo-01-title">Márcia Bastos — Monograma Clássico M com Secador</title>
+  <g id="symbol" fill="#E3BE75">
+    <!-- Arco superior aberto, com respiro limpo acima do M e do secador -->
+    <path d="M 54 78 A 92 92 0 0 1 196 58 L 190 65 A 83 83 0 0 0 62 83 Z"/>
+    <!-- Arco inferior aberto, abaixo das serifas com espaço de respiro -->
+    <path d="M 74 210 A 86 86 0 0 0 182 210 L 177 203 A 77 77 0 0 1 79 203 Z"/>
+    <!-- Letra M clássica didone com entrada curva à esquerda e diagonais a 60°/120° -->
+    <path d="M 24 88 C 46 80 72 86 84 104 L 122 170 L 146 128 L 152 132 L 122 184 C 120 188 115 188 113 184 L 74 116 L 74 184 C 74 190 79 192 88 192 L 88 198 L 48 198 L 48 192 C 57 192 62 190 62 184 L 62 104 C 52 93 38 90 24 92 Z"/>
+    <!-- Haste direita integrada ao cabo e corpo do secador de cabelo -->
+    <path fill-rule="evenodd" d="M 148 122 L 151 106 C 142 104 136 97 136 87 C 136 75 145 68 158 68 C 174 68 189 74 203 74 L 207 74 L 207 98 L 203 98 C 189 98 178 102 167 105 L 167 184 C 167 190 172 192 181 192 L 181 198 L 141 198 L 141 192 C 150 192 155 190 155 184 L 155 122 Z M 157 78 C 151 78 147 81 147 87 C 147 92 151 95 157 95 C 170 95 182 91 197 91 L 197 81 C 182 81 170 78 157 78 Z"/>
+    <!-- Bocal fino do secador -->
+    <rect x="212" y="72" width="6" height="28" rx="3"/>
+    <!-- Duas ondas paralelas limpas (sem cruzamento) saindo do bocal -->
+    <path d="M 225 96 C 237 101 237 115 225 121 C 216 126 216 136 226 142 C 232 145 232 153 225 157 L 221 151 C 224 149 224 147 221 145 C 208 138 208 122 221 115 C 228 111 228 105 221 102 Z"/>
+    <path d="M 205 110 C 214 115 214 126 205 132 C 198 136 198 144 205 149 L 201 155 C 189 148 189 133 200 126 C 205 123 205 118 200 115 Z"/>
+  </g>
+</svg>
